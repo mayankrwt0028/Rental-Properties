@@ -77,6 +77,4 @@ Start the frontend:
 npm run dev
 ```
 
-## Note
 
-Make sure PostgreSQL is running and all required environment variables are configured before starting the project.
