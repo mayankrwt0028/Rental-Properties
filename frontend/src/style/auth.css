@@ -1,0 +1,143 @@
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 30px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form h2 {
+  font-size: 26px;
+}
+
+.auth-form p {
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.auth-form label {
+  font-weight: 500;
+}
+
+.auth-form input {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #2563eb;
+}
+
+.auth-form button {
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.auth-form span {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.auth-form a {
+  color: #2563eb;
+}
+
+.auth-form select {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: white;
+  outline: none;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+
+.auth-error {
+  width: 100%;
+  padding: 10px 12px;
+  color: #dc2626;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-form input:invalid:not(:placeholder-shown) {
+  border-color: #dc2626;
+}
+
+.auth-form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+
+.field-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: -8px;
+  line-height: 1.4;
+}
+
+.auth-form input.input-error {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.auth-form input.input-error:focus {
+  border-color: #dc2626;
+}
+
+.field-error {
+  display: block;
+  width: 100%;
+  color: #dc2626;
+  font-size: 12px;
+  text-align: left;
+  margin-top: -8px;
+  line-height: 1.4;
+}
+
+.auth-form input.input-error {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.auth-form input.input-error:focus {
+  border-color: #dc2626;
+}
+
+.auth-form span.field-error {
+  text-align: left;
+  margin-top: -8px;
+}
+
+.auth-form span.auth-footer {
+  text-align: center;
+  margin-top: 10px;
+}

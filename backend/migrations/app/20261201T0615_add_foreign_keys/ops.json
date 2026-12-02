@@ -1,0 +1,702 @@
+[
+  {
+    "id": "dropTable.payments",
+    "label": "Drop table \"payments\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "payments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"payments\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"payments\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"payments\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"payments\"",
+        "sql": "DROP TABLE \"public\".\"payments\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"payments\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"payments\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"payments\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropCheckConstraint.properties.properties_status_check_0eecdd15",
+    "label": "Drop check constraint \"properties_status_check_0eecdd15\" on \"properties\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "properties_status_check_0eecdd15",
+        "table": "properties"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"properties_status_check_0eecdd15\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "properties_status_check_0eecdd15",
+          "public",
+          "\"public\".\"properties\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"properties_status_check_0eecdd15\" on \"properties\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop check constraint \"properties_status_check_0eecdd15\"",
+        "sql": "ALTER TABLE \"public\".\"properties\" DROP CONSTRAINT \"properties_status_check_0eecdd15\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"properties_status_check_0eecdd15\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "properties_status_check_0eecdd15",
+          "public",
+          "\"public\".\"properties\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"properties_status_check_0eecdd15\" on \"properties\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.rentals",
+    "label": "Drop table \"rentals\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "rentals"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"rentals\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"rentals\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"rentals\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"rentals\"",
+        "sql": "DROP TABLE \"public\".\"rentals\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"rentals\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"rentals\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"rentals\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.tenants",
+    "label": "Drop table \"tenants\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tenants"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tenants\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tenants\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"tenants\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"tenants\"",
+        "sql": "DROP TABLE \"public\".\"tenants\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tenants\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tenants\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"tenants\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.tenant_inquiries",
+    "label": "Create table \"tenant_inquiries\"",
+    "summary": "Creates table \"tenant_inquiries\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "tenant_inquiries"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"tenant_inquiries\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"tenant_inquiries\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"tenant_inquiries\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"tenant_inquiries\"",
+        "sql": "CREATE TABLE \"public\".\"tenant_inquiries\" (\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"message\" text,\n  \"propertyId\" uuid NOT NULL,\n  \"status\" text DEFAULT 'NEW' NOT NULL,\n  \"tenantId\" uuid NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"tenant_inquiries_status_check_1d68aca7\" CHECK (\"status\" IN ('NEW', 'CONTACTED', 'CLOSED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"tenant_inquiries\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"tenant_inquiries\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"tenant_inquiries\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.users",
+    "label": "Create table \"users\"",
+    "summary": "Creates table \"users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"users\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"users\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"users\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"users\"",
+        "sql": "CREATE TABLE \"public\".\"users\" (\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"name\" text NOT NULL,\n  \"passwordHash\" text NOT NULL,\n  \"phone\" text,\n  \"role\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"users_role_check_a08ebcba\" CHECK (\"role\" IN ('PROPERTY_OWNER', 'TENANT'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"users\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"users\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"users\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.properties.cloudinaryPublicId",
+    "label": "Add column \"cloudinaryPublicId\" to \"properties\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "cloudinaryPublicId",
+        "table": "properties"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"cloudinaryPublicId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "cloudinaryPublicId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"cloudinaryPublicId\" on \"properties\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"cloudinaryPublicId\"",
+        "sql": "ALTER TABLE \"public\".\"properties\" ADD COLUMN \"cloudinaryPublicId\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"cloudinaryPublicId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "cloudinaryPublicId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"cloudinaryPublicId\" on \"properties\""
+        }
+      },
+      {
+        "description": "verify column \"cloudinaryPublicId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "cloudinaryPublicId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.properties.description",
+    "label": "Add column \"description\" to \"properties\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "description",
+        "table": "properties"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"description\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "description"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"description\" on \"properties\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"description\"",
+        "sql": "ALTER TABLE \"public\".\"properties\" ADD COLUMN \"description\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"description\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "description"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"description\" on \"properties\""
+        }
+      },
+      {
+        "description": "verify column \"description\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "description",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.properties.imageUrl",
+    "label": "Add column \"imageUrl\" to \"properties\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "imageUrl",
+        "table": "properties"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"imageUrl\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "imageUrl"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"imageUrl\" on \"properties\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"imageUrl\"",
+        "sql": "ALTER TABLE \"public\".\"properties\" ADD COLUMN \"imageUrl\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"imageUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "imageUrl"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"imageUrl\" on \"properties\""
+        }
+      },
+      {
+        "description": "verify column \"imageUrl\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "imageUrl",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.properties.ownerId",
+    "label": "Add column ownerId to properties",
+    "summary": "Adds column ownerId to table properties",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "properties"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"ownerId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "ownerId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"ownerId\" on \"properties\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"ownerId\"",
+        "sql": "ALTER TABLE \"public\".\"properties\" ADD COLUMN \"ownerId\" uuid DEFAULT ('00000000-0000-0000-0000-000000000000') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"ownerId\"",
+        "sql": "ALTER TABLE \"public\".\"properties\" ALTER COLUMN \"ownerId\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"ownerId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "ownerId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"ownerId\" on \"properties\""
+        }
+      },
+      {
+        "description": "verify column \"ownerId\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "ownerId",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"ownerId\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "ownerId"
+        ]
+      },
+      {
+        "description": "verify column \"ownerId\" has type \"uuid\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "properties",
+          "ownerId",
+          "uuid"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "removeStoredValue.properties.status.OCCUPIED",
+    "label": "Remove value \"OCCUPIED\" from column \"status\" of \"properties\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "status",
+        "table": "properties"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"status\" of \"properties\" takes NULL, or no row holds \"OCCUPIED\" in it",
+        "sql": "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = $2 AND column_name = $3 AND is_nullable = 'YES') OR NOT EXISTS (SELECT 1 FROM \"public\".\"properties\" WHERE \"status\" = $1) AS result",
+        "params": [
+          "OCCUPIED",
+          "properties",
+          "status"
+        ],
+        "meta": {
+          "rowsHoldingValue": {
+            "enumValue": {
+              "namespaceId": "public",
+              "enum": "PropertyStatus",
+              "member": "Occupied"
+            },
+            "value": "OCCUPIED",
+            "codecRef": {
+              "codecId": "pg/text@1"
+            },
+            "table": "properties",
+            "column": "status",
+            "storedValue": "OCCUPIED"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "remove value \"OCCUPIED\" from column \"status\"",
+        "sql": "UPDATE \"public\".\"properties\" SET \"status\" = NULL WHERE \"status\" = $1",
+        "params": [
+          "OCCUPIED"
+        ]
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify no row of \"properties\" holds value \"OCCUPIED\" in column \"status\"",
+        "sql": "SELECT NOT EXISTS (SELECT 1 FROM \"public\".\"properties\" WHERE \"status\" = $1) AS result",
+        "params": [
+          "OCCUPIED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.properties.properties_status_check_149bee0b",
+    "label": "Add check constraint \"properties_status_check_149bee0b\" on \"properties\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "properties_status_check_149bee0b",
+        "table": "properties"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"properties_status_check_149bee0b\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "properties_status_check_149bee0b",
+          "public",
+          "\"public\".\"properties\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"properties_status_check_149bee0b\" on \"properties\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"properties_status_check_149bee0b\"",
+        "sql": "ALTER TABLE \"public\".\"properties\" ADD CONSTRAINT \"properties_status_check_149bee0b\" CHECK (\"status\" IN ('AVAILABLE', 'RENTED', 'INACTIVE'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"properties_status_check_149bee0b\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "properties_status_check_149bee0b",
+          "public",
+          "\"public\".\"properties\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.users.users_email_key",
+    "label": "Add unique constraint on \"users\" (email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "users_email_key",
+        "table": "users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"users_email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "users_email_key",
+          "public",
+          "\"public\".\"users\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"users_email_key\" on \"users\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"users_email_key\"",
+        "sql": "ALTER TABLE \"public\".\"users\" ADD CONSTRAINT \"users_email_key\" UNIQUE (\"email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"users_email_key\" exists on (email)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "users_email_key",
+          "public",
+          "\"public\".\"users\"",
+          "u",
+          "[\"email\"]"
+        ]
+      }
+    ]
+  }
+]

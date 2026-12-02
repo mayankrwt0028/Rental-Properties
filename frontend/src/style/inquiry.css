@@ -1,0 +1,76 @@
+
+.inquiry-container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.inquiry-card {
+  background: #ffffff;
+  padding: 30px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.inquiry-card h2 {
+  color: #1f2937;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.inquiry-card > p {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.inquiry-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inquiry-card label {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inquiry-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.inquiry-card textarea:focus {
+  border-color: #2563eb;
+}
+
+.inquiry-card button {
+  padding: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.inquiry-card button:hover {
+  background: #1d4ed8;
+}
+
+.inquiry-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.inquiry-error {
+  color: #dc2626;
+  font-size: 13px;
+}

@@ -1,0 +1,115 @@
+.booking-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.booking-card {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.booking-card h1 {
+  font-size: 25px;
+  margin-bottom: 24px;
+}
+
+.booking-property {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.booking-property img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.booking-property h2 {
+  margin-top: 14px;
+}
+
+.booking-property p {
+  color: #6b7280;
+  margin: 8px 0;
+}
+
+.booking-property h3 {
+  color: #16a34a;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-form label {
+  font-weight: 600;
+}
+
+.booking-form input {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.booking-form button {
+  margin-top: 12px;
+  padding: 13px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.demo-notice {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.demo-payment-option {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin: 15px 0;
+}
+
+.booking-error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.payment-success {
+  text-align: center;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36px;
+}
+
+.payment-success button {
+  margin-top: 20px;
+}
